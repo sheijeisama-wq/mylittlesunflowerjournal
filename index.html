@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>My Little Sunflower Journal</title>
+<meta name="claude:search" content="A cozy interactive digital bullet journal for 2027 with a December 2026 trial month. It has an editable announcement calendar, monthly, weekly and daily pages, habit, mood and budget trackers, collections, and a Surprise Me! activity corner. Butter-yellow, gingham, sunflower scrapbook look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fdf6e3;--card:#fffdf4;--bt:#f8e48a;--gold:#e5b520;--sage:#6f8a5e;--br:#7a5c3e;--bg2:#efe3c8;--ink:#4a3a2a;--g:rgba(248,228,138,.38);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2b241b;--card:#382f20;--bt:#e3cd74;--gold:#f0c63a;--sage:#a9c096;--br:#d8b98f;--bg2:#4a3f2b;--ink:#f3e8d0;--g:rgba(240,198,58,.12);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2b241b;--card:#382f20;--bt:#e3cd74;--gold:#f0c63a;--sage:#a9c096;--br:#d8b98f;--bg2:#4a3f2b;--ink:#f3e8d0;--g:rgba(240,198,58,.12);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Lora,Georgia,serif;color:var(--ink);background-color:var(--bg);background-image:linear-gradient(90deg,var(--g) 50%,transparent 50%),linear-gradient(var(--g) 50%,transparent 50%);background-size:30px 30px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bt);z-index:10}
+#app{max-width:1000px;margin:0 auto;padding:14px 12px 40px}
+h1,h2,h3,h4,.hand{font-family:Caveat,cursive;font-weight:700;color:var(--br);margin:.2em 0}
+h1{font-size:2.8rem}h2{font-size:2.2rem}h3{font-size:1.6rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bt);border-bottom:3px dashed var(--gold);display:flex;gap:6px;padding:8px 10px;overflow-x:auto;align-items:center}
+nav a,nav select{font:700 1.15rem Caveat,cursive;white-space:nowrap;color:var(--br);text-decoration:none;padding:3px 10px;border-radius:14px;background:var(--card);border:1px solid var(--gold)}
+a{color:var(--sage)}
+.card{position:relative;background:var(--card);border:2px dashed var(--gold);border-radius:14px;padding:16px 14px 14px;margin:22px 0 14px;box-shadow:3px 4px 0 var(--bg2)}
+.card::before{content:"";position:absolute;top:-11px;left:24px;width:84px;height:20px;background:repeating-linear-gradient(45deg,var(--sage) 0 6px,#c9d6b8 6px 12px);opacity:.75;transform:rotate(-3deg);border-radius:2px}
+.card:nth-of-type(even)::before{left:auto;right:24px;background:repeating-linear-gradient(45deg,var(--gold) 0 6px,var(--bt) 6px 12px);transform:rotate(3deg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 16px}
+.hero{text-align:center;background:var(--bt);border:3px double var(--br);border-radius:20px;padding:18px 10px;margin:14px 0;color:#4a3a2a}
+.hero h1,.hero h2,.hero .hand{color:#5b3f22}
+.sf{vertical-align:middle;animation:none}
+.deco{font-size:1.8rem;letter-spacing:6px}
+textarea,input:not([type=checkbox]),select{width:100%;font:inherit;color:var(--ink);background:transparent;border:0;border-bottom:1.5px solid var(--bg2);padding:5px 4px;margin:2px 0;border-radius:4px}
+textarea{border:1.5px solid var(--bg2);resize:vertical;background:repeating-linear-gradient(transparent 0 25px,var(--bg2) 25px 26px);line-height:26px}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--gold)}
+button,.btn{font:700 1.15rem Caveat,cursive;background:var(--bt);color:#5b3f22;border:2px solid var(--gold);border-radius:12px;padding:4px 12px;cursor:pointer;text-decoration:none;display:inline-block;margin:2px}
+button.on{background:var(--gold)}button:hover,.btn:hover{filter:brightness(.95)}
+.ck{display:flex;gap:8px;align-items:center;margin:3px 0}.ck input{width:18px;height:18px;accent-color:var(--gold)}
+.li{display:flex;gap:6px;align-items:center}.li input[type=checkbox]{width:18px;height:18px;accent-color:var(--gold);flex:none}
+.bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bar b{font:700 1.7rem Caveat,cursive;flex:1;text-align:center;color:var(--br)}
+.pb{height:18px;background:var(--bg2);border-radius:9px;overflow:hidden;border:1px solid var(--gold)}.pb div{height:100%;background:linear-gradient(90deg,var(--gold),var(--bt))}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cg b{text-align:center;font:700 1.05rem Caveat,cursive;color:var(--sage)}
+.cd{min-height:64px;background:var(--card);border:1px solid var(--bg2);border-radius:6px;padding:2px;font-size:.75rem;color:var(--ink);text-decoration:none;overflow:hidden;cursor:pointer}
+.cd span{font-weight:600;font-size:.85rem}.cd em{display:block;font-style:normal;border-radius:4px;padding:0 3px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3a2a18}
+.tdy{background:var(--bt)}.sel{outline:2px solid var(--br)}
+.mini{background:var(--card);border:1px dashed var(--gold);border-radius:10px;padding:6px}.mini h4{margin:0;cursor:pointer;font-size:1.4rem}
+.mini .cg{font-size:.7rem}.mini u{text-decoration:none;text-align:center;border-radius:50%;cursor:pointer}.mini u.dot{background:var(--gold);color:#3a2a18}
+.cd:hover{filter:brightness(.97)}
+.ev{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-left:6px solid;padding:4px 8px;margin:5px 0;background:var(--bg);border-radius:6px}.ev>span{flex:1;min-width:140px}
+.ev input[type=date]{width:auto}
+.sc{overflow-x:auto}.sc table{border-collapse:collapse;font-size:.75rem}.sc td,.sc th{padding:1px 3px;text-align:center}.sc td:first-child{min-width:110px;text-align:left}
+.sc input[type=checkbox]{width:15px;height:15px;accent-color:var(--gold)}
+.mood{display:flex;flex-wrap:wrap;gap:3px}.mood u{width:36px;height:36px;border-radius:50%;text-decoration:none;display:grid;place-items:center;font-size:.8rem;border:1.5px dashed var(--gold);cursor:pointer;color:#3a2a18}
+.nav2{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}.tiles .btn{text-align:center}
+.stars button{font-size:1.6rem;padding:0 8px}
+.act{font-size:1.2rem;min-height:5em;text-align:center;display:grid;place-items:center;background:var(--bt);color:#4a3a2a;border-radius:14px;padding:14px;border:3px double var(--br)}
+.foot{text-align:center;font:700 1.5rem Caveat,cursive;color:var(--sage);margin-top:30px}
+.wk{display:flex;justify-content:space-between;padding:6px 10px;border-bottom:1px dashed var(--bg2)}
+@media(max-width:560px){h1{font-size:2.2rem}.cd{min-height:48px;font-size:.62rem}.cd em{font-size:.6rem}}
+</style></head><body>
+<nav id="nv"></nav><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+let S={};try{S=JSON.parse(localStorage.getItem('sj')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('sj',JSON.stringify(S))}catch(e){}};
+const MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const mon=d=>add(d,-((d.getDay()+6)%7));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const long=d=>d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const sf=(s=40)=>`<svg class="sf" width="${s}" height="${s}" viewBox="-50 -50 100 100" aria-hidden="true"><g fill="#f2c230" stroke="#c8961a" stroke-width="1.5">${[...Array(14)].map((_,i)=>`<ellipse rx="9" ry="24" cy="-28" transform="rotate(${i*360/14})"/>`).join('')}</g><circle r="19" fill="#6b4423"/><circle r="12" fill="#4a2e17"/></svg>`;
+const T=(k,ph,r=3)=>`<textarea data-k="${k}" rows="${r}" placeholder="${ph}"></textarea>`;
+const I=(k,ph,def='',t='text')=>`<input data-k="${k}" type="${t}" placeholder="${ph}" value="${esc(def)}">`;
+const C=(k,l)=>`<label class="ck"><input type="checkbox" data-k="${k}"> ${l}</label>`;
+const card=(h,b,c='')=>`<section class="card ${c}"><h3>${h}</h3>${b}</section>`;
+const L=(k,ph)=>{const a=S[k]||[];return `<div>${a.map((x,i)=>`<div class="li"><input type="checkbox" ${x.d?'checked':''} onchange="lt('${k}',${i})"><input value="${esc(x.t)}" onchange="lx('${k}',${i},this.value)"><button onclick="ld('${k}',${i})" aria-label="Remove">✕</button></div>`).join('')}<div class="li"><input id="n-${k}" placeholder="${ph||'Add something lovely…'}" onkeydown="if(event.key=='Enter')la('${k}')"><button onclick="la('${k}')">＋ Add</button></div></div>`};
+function la(k){const v=$('#n-'+k).value.trim();if(!v)return;(S[k]=S[k]||[]).push({t:v,d:0});save();go()}
+function ld(k,i){S[k].splice(i,1);save();go()}
+function lt(k,i){S[k][i].d=S[k][i].d?0:1;save()}
+function lx(k,i,v){S[k][i].t=v;save()}
+function sv(k,v){S[k]=S[k]===v?undefined:v;save();go()}
+const ET=[['Event','#f2c230'],['Birthday','#ec8fa3'],['Deadline','#e8825f'],['Reminder','#a9c78f'],['Plan','#8db3d9']];
+const col=t=>(ET.find(x=>x[0]==t)||ET[0])[1];
+const evs=s=>(S.ev||[]).filter(e=>e.date==s);
+const MOODS=[['😊','happy','#f8e48a'],['😌','calm','#c9d6b8'],['🥰','loved','#f4b6c2'],['🤩','excited','#f6b95c'],['😴','tired','#cdbfa5'],['😔','sad','#a9c0d9'],['😤','stressed','#e8825f'],['🌧️','gloomy','#b7b7c9']];
+const MSG=['Bloom at your own pace.','A little progress is still progress.','Make room for lovely things.','Today deserves a page, too.','Collect memories, not perfection.'];
+const QUOTES=['Keep your face always toward the sunshine, and shadows will fall behind you.','Even small blooms turn toward the light.','You are allowed to be both a masterpiece and a work in progress.','Slow days are still good days.','Grow where you are planted, and then grow some more.','Be gentle with yourself; you are doing the best you can.','The best time to bloom is whenever you are ready.'];
+const CHAL=['Write down three tiny things that made today better.','Take a ten-minute walk with no phone.','Press a flower or leaf between book pages.','Learn five words in a new language.','Send a kind message to someone you miss.','Doodle a sunflower from memory.','Make a cup of something warm and drink it slowly.'];
+const THEMES=['Fresh Pages','Soft Hearts','First Sprouts','April Showers','In Full Bloom','Golden Hours','Lazy Days','Sunflower Fields','Harvest and Study','Cozy Corners','Gratitude','Winter Glow'];
+const DECO=['❄️🌻❄️','💌🌻💌','🌷🌻🌷','🌧️🌻🌧️','🌸🌻🌸','☀️🌻☀️','🍉🌻🍉','🌾🌻🌾','📚🌻📚','🍂🌻🍂','🍁🌻🍁','🎄🌻🎄'];
+const AC=[
+'Journal prompt|Write about a place that feels like home. What does it smell like?',
+'Journal prompt|What is one thing you would tell your younger self?',
+'Journal prompt|Describe your perfect slow Sunday from morning to night.',
+'Journal prompt|List ten things that are making you smile lately.',
+'Creative writing|Write a six-sentence story that starts with a letter arriving by mistake.',
+'Creative writing|Describe a sunflower field from the point of view of a bee.',
+'Creative writing|Write a tiny dialogue between two strangers waiting out the rain.',
+'Interesting question|If you could live in any decade for a year, which one and why?',
+'Interesting question|What small ritual would you keep forever?',
+'Interesting question|Which skill would you master overnight if you could?',
+'Psychology mini lesson|The Zeigarnik effect: unfinished tasks stay in your mind more than finished ones. Writing a to-do list can ease that mental loop.',
+'Psychology mini lesson|The spotlight effect: we think others notice our flaws far more than they actually do.',
+'Psychology mini lesson|Hedonic adaptation: new things feel wonderful at first, then become normal. Gratitude helps reset the feeling.',
+'Psychology mini lesson|The Ben Franklin effect: asking someone for a small favor can make them like you more.',
+'Geography quiz|What is the capital of Canada?|Ottawa',
+'Geography quiz|Which river flows through Cairo?|The Nile',
+'Geography quiz|Which is the largest country in South America?|Brazil',
+'Geography quiz|Mount Kilimanjaro is in which country?|Tanzania',
+'General knowledge|How many hearts does an octopus have?|Three',
+'General knowledge|Which planet has the most moons as of recent counts?|Saturn',
+'General knowledge|Which language has the most native speakers worldwide?|Mandarin Chinese',
+'General knowledge|What gas do sunflowers (and all plants) take in for photosynthesis?|Carbon dioxide',
+'Language practice|Write five sentences about your day in a language you are learning.',
+'Language practice|Learn to say hello, thank you, please, sorry and goodbye in a new language.',
+'Language practice|Label ten objects in your room with their names in another language.',
+'Drawing prompt|Draw your favorite mug with a tiny garden growing out of it.',
+'Drawing prompt|Sketch the view from your window without lifting your pen.',
+'Drawing prompt|Draw a bouquet using only three colors.',
+'Research topic|Look up how sunflowers track the sun (heliotropism) and write three facts.',
+'Research topic|Pick a country you know little about and find five facts about its food.',
+'Research topic|Read about a famous psychology experiment and note what you would question.',
+'Mini bucket list|Try a recipe you have never made before.',
+'Mini bucket list|Watch the sunrise or sunset from somewhere new.',
+'Mini bucket list|Visit a library or bookstore and pick a book by its cover.',
+'Act of kindness|Leave a thank-you note for someone who rarely hears it.',
+'Act of kindness|Compliment three people today, sincerely.',
+'Act of kindness|Donate one thing you no longer need.',
+'At-home fun|Build a blanket fort and read inside it.',
+'At-home fun|Make a playlist for a rainy day and dance to the first song.',
+'At-home fun|Bake something small and share it.'];
+const A={y:new Date().getFullYear(),m:new Date().getMonth()+1,v:'m',sel:null,edit:null};
+const COLLS=[['books','Bookshelf and Reading Tracker','📚','Books I want to read, am reading, and have finished (tick when done).'],['movies','Movies and Series','🎬','Things to watch. Tick when seen.'],['music','Music Diary and Playlists','🎵','Songs, albums, and playlist ideas.'],['travel','Travel Bucket List','🧳','Trips I want to take.'],['dream','Places I Dream of Visiting','🏔️','Dream destinations, near and far.'],['psych','Psychology Learning Journal','🧠','Concepts, books, and questions I am exploring.'],['lang','Language Learning Tracker','🗣️','Words, phrases, and goals. Tick off what I have learned.'],['skills','New Skills Tracker','🧵','Skills I am practicing.'],['recipes','Recipe Collection','🍯','Recipes to try or keep. Put full recipes in the notes.'],['write','Creative Writing Space','🪶','Story ideas and drafts.'],['photos','Photo and Memory Scrapbook','📸','Memories worth keeping. Describe the photo, the day, and how it felt.'],['quotes','Favorite Quotes','💬','Words I want to keep close.'],['letters','Letters to My Future Self','💌','Write a letter, date it, and open it later.'],['facts','Random Facts and Discoveries','✨','Things I discover along the way.']];
+function grid(y,mo,fn){let h='<div class="cg">'+DN.map(d=>`<b>${d[0]}</b>`).join('');const f=(new Date(y,mo-1,1).getDay()+6)%7,n=new Date(y,mo,0).getDate();for(let i=0;i<f;i++)h+='<i></i>';for(let d=1;d<=n;d++)h+=fn(y+'-'+p2(mo)+'-'+p2(d),d);return h+'</div>'}
+function upd(){document.querySelectorAll('[data-hc]').forEach(e=>{const[i,ym,n]=e.dataset.hc.split('|');let c=0;for(let d=1;d<=+n;d++)if(S['h'+i+'-'+ym+'-'+p2(d)])c++;e.textContent=c+'/'+n});
+document.querySelectorAll('[data-bud]').forEach(e=>{const b=e.dataset.bud,g=k=>+S[k]||0;let sp=0;for(let i=0;i<6;i++)sp+=g(b+'x'+i);e.innerHTML=`Received <b>${g(b+'in')}</b> · Spent <b>${sp}</b> · Saved <b>${g(b+'sv')}</b> · Left over <b>${g(b+'in')-sp-g(b+'sv')}</b>`})}
+function bind(){document.querySelectorAll('[data-k]').forEach(e=>{const k=e.dataset.k,c=e.type=='checkbox';if(k in S){c?e.checked=!!S[k]:e.value=S[k]}e.addEventListener(c?'change':'input',()=>{S[k]=c?e.checked:e.value;save();upd()})});upd()}
+function menu(){const o=[['m-2026-12','🌻 Trial month: December 2026']].concat(MN.map((n,i)=>['m-2027-'+(i+1),n+' 2027']));return `<a href="#home">🌻 Home</a><a href="#cal">📌 Board</a><a href="#d-${iso(new Date())}">Today</a><a href="#year">2027</a><a href="#weeks">Weeks</a><a href="#coll">Collections</a><a href="#fun">Distraction Corner</a><select style="width:auto" onchange="location.hash=this.value" aria-label="Jump to month"><option>Months…</option>${o.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>`}
+function home(){const t=new Date(),y=t.getFullYear(),st=new Date(y,0,1),en=new Date(y+1,0,1),pc=Math.round((t-st)/(en-st)*100),dl=Math.ceil((en-t)/864e5),doy=Math.floor((t-st)/864e5),up=(S.ev||[]).filter(e=>e.date>=iso(t)).sort((a,b)=>a.date<b.date?-1:1).slice(0,5);
+return `<div class="hero">${sf(90)}<h1>My Little Sunflower Journal</h1><p class="hand" style="font-size:1.8rem">${long(t)}</p><div class="deco">🌻🌼🌻</div><p><i>Make room for lovely things.</i></p></div>
+${card(`${y} is ${pc}% bloomed`,`<div class="pb" role="progressbar" aria-valuenow="${pc}"><div style="width:${pc}%"></div></div><p>${dl} days until ${y+1} begins.</p>`)}
+<div class="grid2">${card('Quote of the day',`<p><i>${QUOTES[doy%QUOTES.length]}</i></p>`)}${card('Today’s little challenge',`<p>${CHAL[doy%CHAL.length]}</p>`)}</div>
+${card('Upcoming plans and reminders',up.length?up.map(e=>`<div class="ev" style="border-color:${col(e.type)}"><span><b>${esc(e.title)}</b><br>${long(pd(e.date))}</span></div>`).join('')+'<a class="btn" href="#cal">Open the board</a>':'<p>Nothing planned yet. Add something on the board.</p><a class="btn" href="#cal">Add an announcement</a>')}
+${card('Where to?',`<div class="tiles"><a class="btn" href="#d-${iso(t)}">📖 Today’s page</a><a class="btn" href="#cal">📌 Announcements</a><a class="btn" href="#year">🗓️ Year 2027</a><a class="btn" href="#weeks">📅 Weeks</a><a class="btn" href="#coll">📚 Collections</a><a class="btn" href="#fun">🎲 Distraction Corner</a><a class="btn" href="#m-2026-12">🌻 Trial: Dec 2026</a></div><h4>Months of 2027</h4><div class="tiles">${MN.map((n,i)=>`<a class="btn" href="#m-2027-${i+1}">${n}</a>`).join('')}</div>`)}`}
+function calp(){const td=iso(new Date()),e=A.edit&&(S.ev||[]).find(x=>x.id==A.edit),sel=e?e.date:(A.sel||td);
+let h=`<h2>📌 Announcement Board</h2><div class="bar"><button onclick="am(-1)">‹</button><b>${A.v=='y'?A.y:MN[A.m-1]+' '+A.y}</b><button onclick="am(1)">›</button><button class="${A.v=='m'?'on':''}" onclick="A.v='m';go()">Month</button><button class="${A.v=='y'?'on':''}" onclick="A.v='y';go()">Year</button></div><p>${ET.map(t=>`<span style="background:${t[1]};padding:1px 8px;border-radius:8px;color:#3a2a18;margin-right:4px">${t[0]}</span>`).join('')}</p>`;
+if(A.v=='m')h+=grid(A.y,A.m,(s,d)=>`<div class="cd ${s==td?'tdy':''} ${s==sel?'sel':''}" onclick="asel('${s}')"><span>${d}</span>${evs(s).map(x=>`<em style="background:${col(x.type)}" onclick="event.stopPropagation();eed(${x.id})">${esc(x.title)}</em>`).join('')}</div>`);
+else h+=`<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${MN.map((n,i)=>`<div class="mini"><h4 onclick="A.m=${i+1};A.v='m';go()">${n}</h4>${grid(A.y,i+1,(s,d)=>`<u class="${evs(s).length?'dot':''}" onclick="A.sel='${s}';A.m=${i+1};A.v='m';go()">${d}</u>`)}</div>`).join('')}</div>`;
+h+=card(e?'Edit announcement':'Add an announcement',`<div id="ef"><input id="et" placeholder="Title" value="${e?esc(e.title):''}"><div class="bar"><input id="ed" type="date" style="flex:1" value="${sel}"><select id="ety" style="flex:1">${ET.map(t=>`<option ${e&&e.type==t[0]?'selected':''}>${t[0]}</option>`).join('')}</select></div><textarea id="en" rows="3" placeholder="Description, notes, details…">${e?esc(e.note):''}</textarea><p id="em"></p><button onclick="esave()">${e?'Save changes':'Add to board'}</button>${e?`<button onclick="A.edit=null;go()">Cancel</button><button onclick="edel(${e.id})">Erase</button>`:''}</div>`);
+const day=evs(sel);h+=card(long(pd(sel)),day.length?day.map(x=>evr(x)).join(''):'<p>Nothing on this day. Tap a date to choose another.</p>');
+const up=(S.ev||[]).filter(x=>x.date>=td).sort((a,b)=>a.date<b.date?-1:1).slice(0,8);
+return h+card('Coming up',up.length?up.map(x=>evr(x,1)).join(''):'<p>No upcoming announcements.</p>')}
+const evr=(x,u)=>`<div class="ev" style="border-color:${col(x.type)}"><span><b>${esc(x.title)}</b> <small>(${x.type})</small>${u?'<br>'+pd(x.date).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'}):''}${x.note?'<br>'+esc(x.note):''}</span><input type="date" value="${x.date}" onchange="emv(${x.id},this.value)" aria-label="Move to another date"><button onclick="eed(${x.id})">Edit</button><button onclick="edel(${x.id})">Erase</button></div>`;
+function am(n){if(A.v=='y')A.y+=n;else{A.m+=n;if(A.m>12){A.m=1;A.y++}if(A.m<1){A.m=12;A.y--}}go()}
+function asel(s){A.sel=s;A.edit=null;go();$('#ef').scrollIntoView({block:'center'})}
+function esave(){const t=$('#et').value.trim(),d=$('#ed').value;if(!t||!d){$('#em').textContent='Please add a title and a date.';return}
+const o={title:t,date:d,type:$('#ety').value,note:$('#en').value};S.ev=S.ev||[];if(A.edit)Object.assign(S.ev.find(x=>x.id==A.edit),o);else S.ev.push({id:Date.now(),...o});A.edit=null;A.sel=d;const dt=pd(d);A.y=dt.getFullYear();A.m=dt.getMonth()+1;save();go()}
+function edel(id){S.ev=S.ev.filter(e=>e.id!=id);if(A.edit==id)A.edit=null;save();go()}
+function emv(id,d){if(!d)return;S.ev.find(x=>x.id==id).date=d;save();go()}
+function eed(id){A.edit=id;A.sel=S.ev.find(x=>x.id==id).date;go();$('#ef').scrollIntoView({block:'center'})}
+function yearp(){const y=2027;let h=`<div class="hero">${sf(60)}<h1>2027</h1><p class="hand" style="font-size:1.6rem">Collect memories, not perfection.</p></div><div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${MN.map((n,i)=>`<div class="mini"><h4><a href="#m-${y}-${i+1}" style="text-decoration:none">${DECO[i].slice(-2,-1)=='🌻'?'':''}${n}</a></h4>${grid(y,i+1,(s,d)=>`<u class="${evs(s).length?'dot':''}" onclick="location.hash='d-${s}'">${d}</u>`)}</div>`).join('')}</div>`;
+const imp=(S.ev||[]).filter(e=>e.date.startsWith('2027')&&['Birthday','Deadline','Event'].includes(e.type)).sort((a,b)=>a.date<b.date?-1:1);
+h+=card('Important dates and birthdays',imp.length?imp.map(x=>evr(x,1)).join(''):'<p>Add birthdays and key dates on the announcement board and they show up here.</p>')+'<div class="grid2">';
+[['Annual goals','goals'],['Things I want to experience','exp'],['Yearly bucket list','bkt'],['Books and movies to explore','bm'],['Places I want to visit','pl'],['Skills I want to learn','sk']].forEach(([t,k])=>h+=card(t,L('y27'+k)));
+return h+card('2027 memory collection',T('y27mem','The moments I want to keep…',6))+'</div>'+card('Yearly reflection (for the end of December)',['Best moments of the year','What I learned','What I am proud of','What I am leaving behind','What I hope for 2028'].map((q,i)=>`<b>${q}</b>${T('y27ref'+i,'',3)}`).join(''))}
+function month(y,mo){const n=new Date(y,mo,0).getDate(),ym=y+'-'+p2(mo),k='mo'+ym,tr=y==2026,td=iso(new Date());
+const pm=mo==1?[y-1,12]:[y,mo-1],nm=mo==12?[y+1,1]:[y,mo+1];
+let h=`<div class="nav2"><a href="#m-${pm[0]}-${pm[1]}">‹ ${MN[pm[1]-1]}</a><a href="#m-${nm[0]}-${nm[1]}">${MN[nm[1]-1]} ›</a></div><div class="hero"><div class="deco">${DECO[mo-1]}</div>${sf(70)}<h1>${MN[mo-1]} ${y}</h1>${tr?'<p class="hand" style="font-size:1.6rem">✨ Trial Month ✨</p>':''}Theme: ${I(k+'th','Monthly theme',THEMES[mo-1])}<i>Personal quote:</i>${I(k+'q','A line for this month…')}</div>`;
+h+=card('Monthly calendar',grid(y,mo,(s,d)=>`<a class="cd ${s==td?'tdy':''}" href="#d-${s}"><span>${d}</span>${evs(s).map(x=>`<em style="background:${col(x.type)}">${esc(x.title)}</em>`).join('')}</a>`)+`<p><a class="btn" href="#cal" onclick="A.y=${y};A.m=${mo};A.v='m'">Add or edit announcements</a> <a class="btn" href="#w-${iso(mon(new Date(y,mo-1,1)))}">First week</a></p>`+['Appointments and events','Birthdays','Deadlines','Notes'].map((q,i)=>`<b>${q}</b>${T(k+'cn'+i,'',2)}`).join(''));
+h+='<div class="grid2">'+card('Monthly goals',['Personal','Academic','Creative','Things I want to try','Things I want to accomplish'].map((q,i)=>`<b>${q}</b>${T(k+'g'+i,'',2)}`).join(''));
+h+=card('Bucket list',L(k+'bl','A little adventure for this month…'));
+h+=card('Favorites',['Song','Album','Movie or series','Book','Food','Memory','Discovery'].map((q,i)=>`<b>${q}</b>${I(k+'f'+i,'')}`).join(''))+'</div>';
+let hb='<div class="sc"><table><tr><th></th>'+[...Array(n)].map((_,i)=>`<th>${i+1}</th>`).join('')+'<th>Done</th></tr>';
+['Drink water','Read','Move','Journal','Sleep early','Self-care'].forEach((nm,i)=>{hb+=`<tr><td>${I('hn'+i,'Habit',nm)}</td>`+[...Array(n)].map((_,d)=>`<td><input type="checkbox" data-k="h${i}-${ym}-${p2(d+1)}" aria-label="${nm} day ${d+1}"></td>`).join('')+`<td data-hc="${i}|${ym}|${n}"></td></tr>`});
+h+=card('Habit tracker',hb+'</table></div><p>Rename any habit; names stay the same for every month.</p>');
+h+=card('Mood tracker',`<div class="bar">${MOODS.map((m,i)=>`<span style="background:${m[2]};padding:1px 8px;border-radius:8px;color:#3a2a18">${m[0]} ${I('ml'+i,'',m[1]).replace('<input','<input style="width:80px;display:inline;border:0"')}</span>`).join('')}</div><p>Tap a day to cycle through moods.</p><div class="mood">${[...Array(n)].map((_,d)=>{const s=ym+'-'+p2(d+1),v=S['md'+s];return `<u style="background:${v!=null?MOODS[v][2]:'transparent'}" onclick="mc('${s}')">${v!=null?MOODS[v][0]:d+1}</u>`}).join('')}</div>`);
+h+=card('Budget tracker',`<div class="grid2"><div><b>Money received</b>${I(k+'bin','0','','number')}<b>Savings</b>${I(k+'bsv','0','','number')}</div><div><b>Spending categories</b>${[0,1,2,3,4,5].map(i=>`<div class="bar">${I('bc'+i,'Category',['Food','Fun','Study','Self-care','Transport','Other'][i]).replace('<input','<input style="flex:2"')}${I(k+'bx'+i,'0','','number').replace('<input','<input style="flex:1"')}</div>`).join('')}</div></div><p data-bud="${k}b"></p>`.replace(/(data-k="mo\d+-\d+b)(in|sv)/g,'$1$2').replace(new RegExp(k+'bin','g'),k+'bin'));
+h+=card('Monthly reflection',['What made me happy?','What did I learn?','What challenged me?','What am I proud of?','What do I want to improve?','What do I want to leave behind?'].map((q,i)=>`<b>${q}</b>${T(k+'r'+i,'',2)}`).join(''));
+if(tr)h+=card('🌻 Trial experience checklist',['Added an announcement','Edited and moved an event','Filled in a daily page','Ticked a habit and logged a mood','Used a weekly spread','Tried Surprise Me!','Added a budget entry','Opened it on my phone'].map((q,i)=>C('tr'+i,q)).join(''))+card('Features I like and dislike','<b>I like</b>'+T('trlike','',4)+'<b>I dislike</b>'+T('trdis','',4))+card('Suggestions and changes I want',T('trsug','',5))+card('Trial month reflection',['Does this journal work well for me?','What do I want improved before January 2027?'].map((q,i)=>`<b>${q}</b>${T('trr'+i,'',4)}`).join(''));
+return h}
+function mc(s){const v=S['md'+s];S['md'+s]=v==null?0:v+1>=MOODS.length?undefined:v+1;save();go()}
+function day(s){const d=pd(s),k='d'+s+'-',y=d.getFullYear(),m=d.getMonth()+1,r=S[k+'rate'],mo=S[k+'mood'];
+return `<div class="nav2"><a href="#d-${iso(add(d,-1))}">‹ Yesterday</a><a href="#m-${y}-${m}">${MN[m-1]}</a><a href="#w-${iso(mon(d))}">This week</a><a href="#d-${iso(add(d,1))}">Tomorrow ›</a></div><div class="hero">${sf(50)}<h2>${long(d)}</h2><i>Today deserves a page, too.</i></div>
+${evs(s).length?card('On the board today',evs(s).map(x=>evr(x)).join('')):''}
+<div class="grid2">${card('Mood and weather',`<div class="mood">${MOODS.map((x,i)=>`<u title="${x[1]}" style="background:${mo===i?x[2]:'transparent'}" onclick="sv('${k}mood',${i})">${x[0]}</u>`).join('')}</div><select data-k="${k}wx"><option value="">Weather…</option>${['☀️ Sunny','⛅ Partly cloudy','☁️ Cloudy','🌧️ Rainy','⛈️ Stormy','❄️ Snowy','🌬️ Windy'].map(w=>`<option>${w}</option>`).join('')}</select>`)}
+${card('Daily highlight',I(k+'hi','The best part of today…'))}
+${card('Three things I want to accomplish',[0,1,2].map(i=>`<div class="li"><input type="checkbox" data-k="${k}ta${i}">${I(k+'t'+i,'')}</div>`).join(''))}
+${card('Schedule and activities',T(k+'sch','',5))}
+${card('Things to remember',T(k+'rem','',3))}
+${card('Meals and water',['Breakfast','Lunch','Dinner','Snacks'].map((q,i)=>`<b>${q}</b>${I(k+'ml'+i,'')}`).join('')+'<div class="bar">'+[...Array(8)].map((_,i)=>`<label>💧<input type="checkbox" data-k="${k}w${i}" aria-label="Glass ${i+1}"></label>`).join('')+'</div>')}
+${card('Self-care',['Drank water','Skincare','Moved my body','Fresh air','Rested for a moment'].map((q,i)=>C(k+'sc'+i,q)).join(''))}
+${card('Something new I learned',I(k+'lr',''))}${card('Something that made me smile',I(k+'sm',''))}
+${card('Gratitude',T(k+'gr','Three things I am grateful for…',3))}${card('Random thoughts and brain dump',T(k+'bd','',5))}</div>
+${card('Daily reflection',T(k+'rf','',4)+`<p class="stars">How was my day? ${[1,2,3,4,5].map(i=>`<button onclick="sv('${k}rate',${i})" aria-label="${i} of 5">${r>=i?'🌻':'🌱'}</button>`).join('')}</p>`)}`}
+function weekList(){const a=[];for(let d=new Date(2026,10,30);d<new Date(2028,0,1);d=add(d,7))a.push(iso(d));return a}
+function weeks(){return `<h2>📅 Weekly spreads</h2>`+card('All weeks, from late 2026 to the end of 2027',weekList().map(s=>{const a=pd(s),b=add(a,6);return `<a class="wk" href="#w-${s}" style="text-decoration:none"><span>Week of ${a.toLocaleDateString('en-US',{month:'short',day:'numeric'})}</span><span>${a.toLocaleDateString('en-US',{month:'short',day:'numeric'})} to ${b.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}</span></a>`}).join(''))}
+function week(s){const a=pd(s),k='w'+s+'-',td=iso(new Date());
+return `<div class="nav2"><a href="#w-${iso(add(a,-7))}">‹ Last week</a><a href="#weeks">All weeks</a><a href="#w-${iso(add(a,7))}">Next week ›</a></div><div class="hero">${sf(50)}<h2>Week of ${a.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</h2></div>
+<div class="grid2">${[...Array(7)].map((_,j)=>{const d=add(a,j),t=iso(d);return `<section class="card ${t==td?'tdy':''}"><h3><a href="#d-${t}" style="text-decoration:none">${DN[j]} ${d.getDate()} ${MN[d.getMonth()].slice(0,3)}</a></h3>${evs(t).map(x=>`<em style="background:${col(x.type)};display:block;font-style:normal;border-radius:4px;padding:0 5px;color:#3a2a18">${esc(x.title)}</em>`).join('')}${T(k+'d'+j,'Plans and notes',2)}</section>`}).join('')}
+${card('Weekly priorities',L(k+'pr'))}${card('Weekly to-do list',L(k+'td'))}
+${card('Upcoming events',[...Array(7)].flatMap((_,j)=>evs(iso(add(a,j)))).map(x=>evr(x,1)).join('')||'<p>No announcements this week.</p>')}
+${card('Study and learning plans',T(k+'st','',3))}${card('Personal activities',T(k+'pa','',3))}
+${card('Weekly habits','<div class="sc"><table><tr><th></th>'+DN.map(x=>`<th>${x[0]}</th>`).join('')+'</tr>'+[0,1,2,3].map(i=>`<tr><td>${I('wn'+i,'Habit',['Move','Read','Journal','Self-care'][i])}</td>`+[...Array(7)].map((_,j)=>`<td><input type="checkbox" data-k="${k}h${i}${j}"></td>`).join('')+'</tr>').join('')+'</table></div>')}
+${card('Weekly highlights',T(k+'hl','',3))}${card('End-of-week reflection',T(k+'rf','What went well? What would I do differently? What am I carrying into next week?',4))}</div>`}
+function colls(){return `<h2>📚 Special collections</h2><div class="tiles">${COLLS.map(c=>`<a class="btn" href="#c-${c[0]}">${c[2]} ${c[1]}</a>`).join('')}</div>`}
+function coll(id){const c=COLLS.find(x=>x[0]==id);return `<div class="nav2"><a href="#coll">‹ Collections</a></div><div class="hero"><h2>${c[2]} ${c[1]}</h2><p>${c[3]}</p></div>`+card('My list',L('c-'+id))+card('Notes and writing',T('cn-'+id,'Write freely…',10))}
+let F='';
+function fun(){const c=[...new Set(AC.map(x=>x.split('|')[0]))];return `<div class="hero">${sf(60)}<h2>🎲 Distraction Corner</h2><p>Bored? Restless? Let a little something find you.</p></div>`+card('Pick a mood',`<div class="act" id="act" aria-live="polite">${S.cur!=null?actHtml(S.cur):'Tap the button for something to do.'}</div><p style="text-align:center"><button style="font-size:1.8rem" onclick="sur()">Surprise Me!</button></p><p style="text-align:center">Or choose a kind: <button class="${F==''?'on':''}" onclick="F='';go()">Anything</button>${c.map(x=>`<button class="${F==x?'on':''}" onclick="F='${x}';go()">${x}</button>`).join('')}</p>`)+card('Activities I tried',L('fdone','Add one when you finish it'))}
+function actHtml(i){const p=AC[i].split('|');return `<div><small>${p[0]}</small><p>${p[1]}</p>${p[2]?`<button onclick="this.outerHTML='<b>${p[2]}</b>'">Show answer</button>`:''}</div>`}
+function sur(){if(!S.bag||!S.bag.length)S.bag=AC.map((_,i)=>i);let b=S.bag.filter(i=>!F||AC[i].startsWith(F+'|'));if(!b.length){S.bag=AC.map((_,i)=>i);b=S.bag.filter(i=>!F||AC[i].startsWith(F+'|'))}const i=b[Math.random()*b.length|0];S.bag=S.bag.filter(x=>x!=i);S.cur=i;save();$('#act').innerHTML=actHtml(i)}
+function route(h){const[a,...r]=h.split('-');
+if(a=='cal')return calp();if(a=='year')return yearp();if(a=='m')return month(+r[0],+r[1]);if(a=='d')return day(r.join('-'));if(a=='w')return week(r.join('-'));if(a=='weeks')return weeks();if(a=='coll')return colls();if(a=='c')return coll(r.join('-'));if(a=='fun')return fun();return home()}
+function go(){const y=scrollY,h=location.hash.slice(1)||'home';let r;try{r=route(h)}catch(e){r=card('Page not found','<a class="btn" href="#home">Back home</a>')}
+$('#nv').innerHTML=menu();$('#app').innerHTML=r+`<div class="foot">🌻 ${MSG[Math.floor(Math.random()*5)]} 🌻<br><a href="#home" class="btn">Back to home</a></div>`;bind();scrollTo(0,go.h==h?y:0);go.h=h}
+addEventListener('hashchange',go);go();
+</script></body></html>
